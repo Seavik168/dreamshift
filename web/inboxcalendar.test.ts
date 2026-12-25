@@ -96,6 +96,14 @@ test('joinLink: Hindi, Urdu and Arabic punctuation after a meeting link stays ou
   }
 });
 
+test('joinLink: Khmer punctuation stays outside a meeting link in the location or description', () => {
+  const meet = 'https://meet.google.com/abc-defg-hij';
+  for (const mark of ['\u17d4', '\u17d5']) {
+    assert.equal(joinLink({ location: `ប្រជុំ ${meet}${mark}` })?.url, meet);
+    assert.equal(joinLink({ urls: [`${meet}${mark}`] })?.url, meet);
+  }
+});
+
 test('joinLink: accept mixed-case HTTPS in locations and descriptions without changing the URL', () => {
   const url = 'HTTPS://us02web.zoom.us/j/123456789?pwd=AbC';
   assert.deepEqual(joinLink({ location: `Room 2: ${url}.` }), { url, kind: 'zoom' });

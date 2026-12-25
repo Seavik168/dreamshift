@@ -254,6 +254,17 @@ test("linkify: Hindi, Urdu and Arabic punctuation ends a bare URL", () => {
   }
 });
 
+test("linkify: Khmer punctuation ends a bare URL but Khmer letters stay in the path", () => {
+  const url = "https://example.com/ខ្មែរ";
+  for (const mark of ["\u17d4", "\u17d5"]) {
+    assert.deepEqual(linkify(`សូមមើល ${url}${mark} អរគុណ។`), [
+      { text: "សូមមើល " },
+      { text: url, href: url },
+      { text: `${mark} អរគុណ។` },
+    ]);
+  }
+});
+
 test("linkify: an earlier @mention does not swallow a later web link or another mailto mention", () => {
   assert.deepEqual(linkify("Hi @Alice, see docs<https://example.com/docs>"), [
     { text: "Hi @Alice, see " },
